@@ -1,0 +1,111 @@
+{
+  "schema": "ezra-handoff-1",
+  "project_id": "letter-demo",
+  "version": "example-v1",
+  "series": "book",
+  "title": "潮汐来信",
+  "author": "原创试绘",
+  "locked": [
+    "无口播",
+    "保持原句和行序"
+  ],
+  "groups": [
+    {
+      "id": "G1",
+      "lines": [
+        "她答应把信交给他"
+      ]
+    },
+    {
+      "id": "focus",
+      "lines": [
+        "那封信，为什么还在"
+      ]
+    },
+    {
+      "id": "G3",
+      "lines": [
+        "船走了，她还握着信"
+      ]
+    },
+    {
+      "id": "G4",
+      "lines": [
+        "这一回，她要自己拆开"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "B1",
+      "setting": "花丛与石台所在空间",
+      "event": "船与信的距离拉开"
+    },
+    {
+      "id": "B2",
+      "setting": "陶瓶与花所在空间",
+      "event": "封口仍然完好"
+    },
+    {
+      "id": "B3",
+      "setting": "信封和岩岸所在空间",
+      "event": "港口只剩信件和航迹"
+    },
+    {
+      "id": "B4",
+      "setting": "红花与信角所在空间",
+      "event": "纸上有一只与开头相似的帆船"
+    }
+  ],
+  "shots": [
+    {
+      "id": "SH1",
+      "scene": "B1",
+      "groups": [
+        "G1"
+      ],
+      "action": "船沿堤岸移向开阔水面",
+      "discovery": "蜡封留在近处，船却已动身",
+      "caption_cue": "信封先露出，随后给出承诺",
+      "cut_reason": "船越过信封尖角，回看屋内"
+    },
+    {
+      "id": "SH2",
+      "scene": "B2",
+      "groups": [
+        "focus"
+      ],
+      "action": "风掀帘，帆船穿过窗洞",
+      "discovery": "离港前它仍在桌上",
+      "caption_cue": "让船先动，问题落在右侧暗墙",
+      "cut_reason": "追随信封上的波纹，切向题名"
+    },
+    {
+      "id": "SH3",
+      "scene": "B3",
+      "groups": [
+        "G3"
+      ],
+      "action": "帆船变小，尾浪拉长",
+      "discovery": "潮水与信在画面两端分离",
+      "caption_cue": "落角完成后才出正文",
+      "cut_reason": "尾浪的线条接信纸笔迹"
+    },
+    {
+      "id": "SH4",
+      "scene": "B4",
+      "groups": [
+        "G4"
+      ],
+      "action": "印蜡离开，纸页从信封里抽出",
+      "discovery": "读信的人变成了她自己",
+      "caption_cue": "先交代决定，拆开后让图案留白",
+      "cut_reason": "在画中船显露后停住"
+    }
+  ],
+  "approval": {
+    "status": "draft",
+    "source": "",
+    "sha256": ""
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "theme": "虚构练习：尊严与利益的冲突",
+  "core_conflict": "一个急需工钱的人拒绝用沉默换报酬，承担失去工钱的后果。",
+  "duration_reason": "本例只有三个必要节拍，不按固定四分钟扩写。",
+  "characters": [
+    {
+      "id": "a",
+      "name": "甲",
+      "identity": "领取工钱者",
+      "boundary": "只知道现场的账目和提议"
+    },
+    {
+      "id": "b",
+      "name": "乙",
+      "identity": "发薪者",
+      "boundary": "不补写隐秘动机"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "原著明文",
+      "locator": "仅合成测试/第1段",
+      "evidence": "甲发现账目有异议。",
+      "limits": "不可外推现实"
+    },
+    {
+      "id": "s2",
+      "kind": "原著明文",
+      "locator": "仅合成测试/第2段",
+      "evidence": "乙提出沉默才给工钱，甲拒绝。",
+      "limits": "不推断内心"
+    },
+    {
+      "id": "s3",
+      "kind": "原著明文",
+      "locator": "仅合成测试/第3段",
+      "evidence": "甲空手离开；另一人也提出异议。",
+      "limits": "不能认定以后获得补偿"
+    }
+  ],
+  "hooks": [
+    {
+      "id": "h1",
+      "form": "反常陈述",
+      "voice": "第三人称",
+      "text": "他来领工钱，却空着手走了。",
+      "expectation": "领取工钱",
+      "action": "拒绝交换条件",
+      "cost": "工钱没有拿到",
+      "source_ids": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "h2",
+      "form": "价值两难",
+      "voice": "第一人称改编",
+      "speaker_id": "a",
+      "adaptation_label": true,
+      "text": "拿到工钱，还能开口吗？",
+      "expectation": "领取工钱同时保留发言权",
+      "action": "拒绝交换",
+      "cost": "收入暂失",
+      "source_ids": [
+        "s2",
+        "s3"
+      ]
+    }
+  ],
+  "selected_hook": "h1",
+  "beats": [
+    {
+      "id": "b1",
+      "original_order": "1",
+      "function": "冲突",
+      "before": "期待领薪",
+      "action": "发现账目异议",
+      "after": "开始质疑",
+      "cost": "领薪未完成",
+      "function_reason": "起势",
+      "character_ids": [
+        "a"
+      ],
+      "source_ids": [
+        "s1"
+      ],
+      "caused_by": [],
+      "audience_knows": "知道甲有异议",
+      "character_knows": "甲知道账目异议"
+    },
+    {
+      "id": "b2",
+      "original_order": "2",
+      "function": "高潮",
+      "before": "仍可拿薪",
+      "action": "拒绝用沉默交换报酬",
+      "after": "放弃本次报酬",
+      "cost": "空手离开",
+      "function_reason": "不可撤回选择",
+      "character_ids": [
+        "a",
+        "b"
+      ],
+      "source_ids": [
+        "s2",
+        "s3"
+      ],
+      "caused_by": [
+        "b1"
+      ],
+      "audience_knows": "知道乙的条件",
+      "character_knows": "甲乙都知道拒绝"
+    },
+    {
+      "id": "b3",
+      "original_order": "3",
+      "function": "余波",
+      "before": "选择似无结果",
+      "action": "另一人也提出异议",
+      "after": "压力出现新可能",
+      "cost": "不知后续",
+      "function_reason": "回收主题",
+      "character_ids": [
+        "a",
+        "b"
+      ],
+      "source_ids": [
+        "s3"
+      ],
+      "caused_by": [
+        "b2"
+      ],
+      "audience_knows": "另有人提出异议",
+      "character_knows": "仅现场事实"
+    }
+  ],
+  "deleted": [
+    {
+      "event": "练习中重复检查账目的描述",
+      "reason": "不增加关系或因果",
+      "preserved_cause": "保留账目异议",
+      "source_ids": [
+        "s1"
+      ]
+    }
+  ],
+  "ending": {
+    "text": "甲没拿到报酬，另一人却终于开口。",
+    "reframes": "最初空手离开并非对错账的默认同意",
+    "responsibility_boundary": "不能声称一定获救或得到补偿",
+    "callback_beat": "b1",
+    "source_ids": [
+      "s3"
+    ],
+    "counterevidence_ids": [
+      "s3"
+    ]
+  },
+  "review": {
+    "status": "pending",
+    "unresolved_blockers": []
+  }
+}

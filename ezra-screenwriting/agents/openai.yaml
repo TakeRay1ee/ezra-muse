@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ezra 编剧 · Muse"
+  short_description: "立项选题、研究审题、分场剧本、无口播屏幕稿与文字分镜"
+  default_prompt: "使用 $ezra-screenwriting 从用户给的选题或现有稿接续，保留确认点，交稿给导演。"
