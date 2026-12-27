@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ezra · 内容研究"
+  short_description: "查证原典和版本，区分事实、反证与资料缺口，交给 Muse 编剧"
+  default_prompt: "使用 $ezra-content-research 核实原典与版本，给出证据与缺口。"

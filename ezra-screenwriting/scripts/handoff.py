@@ -48,7 +48,7 @@ def validate(doc,confirmed=False,timeline=None):
     for k,row in shots.items():
         require(row.get('scene') in scenes and all(text(row.get(n)) for n in ('action','discovery','caption_cue','cut_reason')), k+' 缺分场引用、动作、发现、出字或切点')
         ids=row.get('groups')
-        require(isinstance(ids,list) and all(i in groups for i in ids),k+' 原稿引用错误')
+        require(isinstance(ids,list) and all(isinstance(i,str) and i in groups for i in ids) and len(ids)==len(set(ids)),k+' 原稿引用错误或单镜组号重复')
         for i in ids:
             if not seen or i!=seen[-1]:
                 seen.append(i)

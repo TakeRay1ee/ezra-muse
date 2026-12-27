@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""文案语义+形式双检查（书籍解释视频链路第 9 步）。
+"""定时稿形式与引用检查（书籍解释视频链路第 9 步）。
 
 用法: python3 check_copy.py narration.json [--anchor 位置]
 输入 JSON: {"anchor": "位置", "duration": 255.18, "groups": [
   {"id": "g01", "start": 0.09, "end": 4.10, "lines": ["你以为，这本书写的是偷情。"],
    "function": "钩子", "source": "个人读法", "anchor": false, "chapter": "钩子"}]}
 function 取值: 钩子/证据/转折/呼吸/收尾
-source 取值: 原著明文/转述/个人读法/导演增设/读者样本
+source 取值: 原著明文/转述/个人读法/改编设想/读者样本（兼容旧标签导演增设）
 ERROR 退出码 1，WARN 不阻断但须写入校验报告。
 """
 import argparse, json, math, re, sys
 from check_story import validate as validate_story
 
 FUNCS = {"钩子", "证据", "转折", "呼吸", "收尾"}
-SOURCES = {"原著明文", "转述", "个人读法", "导演增设", "读者样本"}
+SOURCES = {"原著明文", "转述", "个人读法", "改编设想", "导演增设", "读者样本"}
 STAT = re.compile(r"(\d+|[一二三四五六七八九十]+)\s*(篇|成|%|％)")
 DENOM = re.compile(r"(里|中|篇中|个里|分母|最高赞|样本)")
 
@@ -101,7 +101,7 @@ def main():
         if STAT.search(text) and not DENOM.search(text):
             warns.append(f"{gid} 统计句疑似无分母/口径: {text}")
     if dashes > 3:
-        errors.append(f"破折号 {dashes} 处 > 3")
+        warns.append(f"破折号 {dashes} 处，复核停顿是否必要，保留锁定原句")
     # Recurrence, reversals and pauses are story decisions, never quotas.
     if anchor and not any(anchor in "".join(g.get("lines",[])) for g in groups if isinstance(g.get("lines"),list) and all(isinstance(x,str) for x in g["lines"])):
         warns.append("指定锚词未逐字出现，复核是否已用动作或物件承接")

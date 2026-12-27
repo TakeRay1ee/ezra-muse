@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 FUNCTIONS = {"冲突", "推进", "揭露", "高潮", "伏笔", "因果桥", "余波"}
-KINDS = {"原著明文", "转述", "个人读法", "导演增设", "读者样本"}
+KINDS = {"原著明文", "转述", "个人读法", "改编设想", "导演增设", "读者样本"}
 FORMS = {"反常陈述", "价值两难", "结果倒置", "其他"}
 VOICES = {"第三人称", "第一人称改编", "原著引语"}
 VERDICTS = {"pending", "pass", "revise"}
@@ -125,7 +125,7 @@ def validate(data, narration=None, require_reviewed=False):
         fun = beat.get("function")
         need(isinstance(fun, str) and fun in FUNCTIONS, label + ".function 非法")
         if fun in ("冲突", "推进", "揭露", "高潮"):
-            need(primary(evidence), label + " 核心事件不得仅由读法或导演增设支撑")
+            need(primary(evidence), label + " 核心事件不得仅由读法或改编设想支撑")
             before, after = beat.get("before"), beat.get("after")
             if text_field(before) and text_field(after):
                 need(before.strip() != after.strip(), label + " 前后状态完全相同")
@@ -149,7 +149,10 @@ def validate(data, narration=None, require_reviewed=False):
     ending = obj(data.get("ending"), "ending")
     fields(ending, "结尾", "text", "reframes", "responsibility_boundary")
     callback = ending.get("callback_beat")
-    need(isinstance(callback, str) and callback in beats, "结尾缺有效前文回扣节拍")
+    if callback is None:
+        need(text_field(ending.get("open_reason")), "未回扣的结尾须说明留白或停在此处的理由")
+    else:
+        need(isinstance(callback, str) and callback in beats, "结尾缺有效前文回扣节拍")
     refs(ending.get("source_ids"), sources, "结尾.source_ids")
     counter = refs(ending.get("counterevidence_ids"), sources, "结尾.counterevidence_ids",
                    nonempty=False)

@@ -25,3 +25,13 @@ class Exchange(unittest.TestCase):
         self.doc['groups'][1]['id']='line'
         self.doc['shots'][1]['groups']=['line']
         validate(self.doc)
+
+    def test_duplicate_group_in_one_shot_is_ambiguous(self):
+        row=self.doc['shots'][0]
+        row['groups']*=2
+        with self.assertRaises(ValueError):
+            validate(self.doc)
+
+    def test_carry_over_between_shots(self):
+        self.doc['shots'][1]['groups'].insert(0,'G1')
+        validate(self.doc)
